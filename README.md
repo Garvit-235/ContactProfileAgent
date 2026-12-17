@@ -51,6 +51,29 @@ npm run dev
 
 Open http://localhost:5173. The backend runs at http://localhost:8000 and its API documentation is available at http://localhost:8000/docs. On first startup, the app initializes a local SQLite database and loads synthetic data if there are no contacts.
 
+### Synthetic data
+
+The checked-in `backend/data/synthetic_crm.json` is the default seed. To regenerate that file from the project root, run `python backend/data/generate_dataset.py`. This overwrites the JSON file; it does not replace an existing database. The generator currently references a missing user (`usr_marcus`), so loading regenerated data fails a foreign-key check until that fixture is corrected. The demo reset also removes imported messages and custom contacts and users.
+
+## Architecture and cost
+
+Raw emails, transcripts, and notes are stored in SQLite and linked to a contact. A deterministic hygiene stage filters noise, strips repeated email content, and chunks transcripts. The extraction stage sends each cleaned source to the LLM to produce atomic claims with attribution and source excerpts; claims and content hashes are stored in SQLite. A second LLM call synthesizes the contact's chronological claims into a structured profile. The resulting profile and token usage are saved as a new version, and the API resolves claim IDs into citations for the React UI.
+
+Cleaning and filtering require no LLM calls. Hashes let extraction reuse claims for unchanged sources and process only new or edited material; deleted sources are removed locally. Synthesis uses compact claims instead of complete raw threads, although it still runs over the contact's claims on each refresh. Background updates are debounced per contact, and refresh responses report cache hits and token usage. Sources that yielded no claims are not currently cached and can be extracted again.
+
+## Evidence and failure handling
+
+- **Noisy threads:** Rules filter common automated messages and remove quoted replies, banners, and footers before extraction. These heuristics can also miss noise or remove useful text.
+- **Unverified speakers:** Transcript labels carry verification hints; extraction is instructed to distinguish ambiguous speakers from the contact. Synthesis is instructed to lower confidence and flag claims needing verification.
+- **Contradictions:** Synthesis receives claims in chronological order and is instructed to favor newer direct statements or explicit corrections and document changes. This is model-driven, not a guaranteed resolution.
+- **Deletions:** Deleted notes and sources filtered as noise have their claims removed on refresh, followed by profile synthesis. If synthesis fails, the previous profile remains active and can be stale.
+- **Citations:** Claims include excerpts and source IDs. The synthesizer removes citation IDs absent from the evidence ledger, but does not verify semantic support or remove a statement left without citations.
+- **Failures:** Individual extraction failures are reported and may allow partial synthesis when claims exist; repeated timeouts abort the refresh. Synthesis errors retain the last saved profile and set an error status. The in-memory queue is not durable, and a later update can cancel an in-progress background task.
+
+## Trade-offs and scaling
+
+SQLite, local files, and an in-process queue keep the demo easy to run, but limit durability and coordination across workers. At larger scale, use a managed database, durable job queue, shared locking, and incremental synchronization with pagination. Add authenticated, permission-aware profile generation, secure token storage, monitoring, evaluation of grounding and attribution, and stronger citation validation before handling real multi-user data. The LLM-based synthesis is flexible but can make mistakes; human review and measured quality checks are important.
+
 ## Gmail integration
 
 Gmail is optional. Enable the Gmail API in Google Cloud, configure the OAuth consent screen, and create an OAuth client with `http://localhost:8000/api/gmail/callback` as an authorized redirect URI. Place the downloaded credentials at `backend/gmail_credentials.json`. For an external app in testing, add your Gmail address as a test user.
