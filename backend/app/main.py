@@ -1,14 +1,16 @@
 """FastAPI application entrypoint for the Contact Profile Agent."""
 
-from contextlib import asynccontextmanager
+import asyncio
+from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import routes_contacts, routes_events, routes_notes, routes_gmail
+from app.api import routes_contacts, routes_events, routes_notes, routes_gmail, routes_transcripts
 from app.config import settings
 from app.db import db_session, init_db
 from app.ingestion.loader import seed_from_file
+from app.ingestion.meet_sync import poll_meet_transcripts
 from app.llm import LLMError, get_llm_provider
 from app.models import (
     HealthStatus,
@@ -31,7 +33,13 @@ async def lifespan(_app: FastAPI):
         count = conn.execute("SELECT COUNT(*) AS c FROM contacts;").fetchone()["c"]
     if count == 0:
         seed_from_file(reset=False)
-    yield
+    poller = asyncio.create_task(poll_meet_transcripts())
+    try:
+        yield
+    finally:
+        poller.cancel()
+        with suppress(asyncio.CancelledError):
+            await poller
 
 
 app = FastAPI(
@@ -52,6 +60,7 @@ app.include_router(routes_contacts.router)
 app.include_router(routes_notes.router)
 app.include_router(routes_events.router)
 app.include_router(routes_gmail.router)
+app.include_router(routes_transcripts.router)
 
 
 @app.get("/health", response_model=HealthStatus)

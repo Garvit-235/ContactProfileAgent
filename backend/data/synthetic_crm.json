@@ -2,14 +2,14 @@
   "users": [
     {
       "id": "usr_sarah",
-      "name": "Sarah Jenkins",
-      "email": "sarah.jenkins@pulsecloud.io",
+      "name": "Sarah Gupta",
+      "email": "sarah.gupta@pulsecloud.io",
       "role": "Account Executive"
     },
     {
-      "id": "usr_marcus",
-      "name": "Marcus Vance",
-      "email": "marcus.vance@pulsecloud.io",
+      "id": "usr_manoj",
+      "name": "Manoj Rao",
+      "email": "manoj.rao@pulsecloud.io",
       "role": "Solutions Architect"
     },
     {
@@ -61,13 +61,13 @@
       "fromEmail": "elena.rostova@finscale.io",
       "fromName": "Elena Rostova",
       "toEmails": [
-        "sarah.jenkins@pulsecloud.io"
+        "sarah.gupta@pulsecloud.io"
       ],
       "ccEmails": [],
       "subject": "Re: PulseCloud Platform Evaluation - Q4 Roadmap",
       "sentAt": "2026-09-14T16:20:00Z",
       "snippet": "Right now our top priority is migrating off legacy Jenkins...",
-      "bodyText": "[EXTERNAL] Caution: This email originated from outside PulseCloud.\n\nHi Sarah,\n\nRight now our top priority for Q4 is migrating our 40 microservices off legacy Jenkins onto GitHub Actions with unified deployment observability. My platform team of 18 engineers is spending too many hours babysitting flaky build agents.\n\nAlso, please send technical architecture docs ahead of any call \u2014 I prefer reading specs before hopping on Zoom.\n\nThanks,\nElena\n\n--\nCONFIDENTIALITY NOTICE: This e-mail message, including any attachments, is for the sole use of the intended recipient(s) and may contain confidential and privileged information. Any unauthorized review, use, disclosure or distribution is prohibited. FinScale Financial Technologies Inc.\n\nOn Mon, Sep 14, 2026 at 8:15 AM Sarah Jenkins <sarah.jenkins@pulsecloud.io> wrote:\n> Hi Elena,\n> Great connecting last week. What are your main platform goals for Q4?\n> Best, Sarah",
+      "bodyText": "[EXTERNAL] Caution: This email originated from outside PulseCloud.\n\nHi Sarah,\n\nRight now our top priority for Q4 is migrating our 40 microservices off legacy Jenkins onto GitHub Actions with unified deployment observability. My platform team of 18 engineers is spending too many hours babysitting flaky build agents.\n\nAlso, please send technical architecture docs ahead of any call \u2014 I prefer reading specs before hopping on Zoom.\n\nThanks,\nElena\n\n--\nCONFIDENTIALITY NOTICE: This e-mail message, including any attachments, is for the sole use of the intended recipient(s) and may contain confidential and privileged information. Any unauthorized review, use, disclosure or distribution is prohibited. FinScale Financial Technologies Inc.\n\nOn Mon, Sep 14, 2026 at 8:15 AM Sarah Gupta <sarah.gupta@pulsecloud.io> wrote:\n> Hi Elena,\n> Great connecting last week. What are your main platform goals for Q4?\n> Best, Sarah",
       "isInbound": true,
       "attachments": []
     },
@@ -80,8 +80,8 @@
       "fromEmail": "elena.rostova@finscale.io",
       "fromName": "Elena Rostova",
       "toEmails": [
-        "sarah.jenkins@pulsecloud.io",
-        "marcus.vance@pulsecloud.io"
+        "sarah.gupta@pulsecloud.io",
+        "manoj.rao@pulsecloud.io"
       ],
       "ccEmails": [
         "rachel.wu@finscale.io"
@@ -89,7 +89,7 @@
       "subject": "Priority shift: SOC2 Type II audit & VPC runners",
       "sentAt": "2026-10-22T18:05:00Z",
       "snippet": "Quick update: our board moved up our enterprise tier launch...",
-      "bodyText": "[EXTERNAL] Do not click links unless you recognize the sender.\n\nHi Sarah and Marcus,\n\nQuick update from our exec sync: our board moved up our enterprise banking launch to Q1, so SOC2 Type II compliance and immutable audit logs have jumped ahead of raw build speed as our #1 priority.\n\nBecause of regulated customer data, we must keep build execution inside our own AWS VPC runners \u2014 SaaS-hosted multi-tenant runners are a non-starter for our CISO (Rachel, CC'd). Can PulseCloud support self-hosted VPC agents without manual patching headaches?\n\nSent from my iPhone\n\n--\nCONFIDENTIALITY NOTICE: This e-mail message, including any attachments, is for the sole use of the intended recipient(s) and may contain confidential and privileged information. Any unauthorized review, use, disclosure or distribution is prohibited. FinScale Financial Technologies Inc.",
+      "bodyText": "[EXTERNAL] Do not click links unless you recognize the sender.\n\nHi Sarah and Manoj  ,\n\nQuick update from our exec sync: our board moved up our enterprise banking launch to Q1, so SOC2 Type II compliance and immutable audit logs have jumped ahead of raw build speed as our #1 priority.\n\nBecause of regulated customer data, we must keep build execution inside our own AWS VPC runners \u2014 SaaS-hosted multi-tenant runners are a non-starter for our CISO (Rachel, CC'd). Can PulseCloud support self-hosted VPC agents without manual patching headaches?\n\nSent from my iPhone\n\n--\nCONFIDENTIALITY NOTICE: This e-mail message, including any attachments, is for the sole use of the intended recipient(s) and may contain confidential and privileged information. Any unauthorized review, use, disclosure or distribution is prohibited. FinScale Financial Technologies Inc.",
       "isInbound": true,
       "attachments": [
         "finscale_security_checklist_v2.pdf"
@@ -99,13 +99,13 @@
       "id": "eml_elena_2b",
       "threadId": "thr_elena_security",
       "rfcMessageId": "<msg-elena-002@finscale.io>",
-      "mailboxUserId": "usr_marcus",
+      "mailboxUserId": "usr_manoj",
       "gmailId": "gm_m_2002",
       "fromEmail": "elena.rostova@finscale.io",
       "fromName": "Elena Rostova",
       "toEmails": [
-        "sarah.jenkins@pulsecloud.io",
-        "marcus.vance@pulsecloud.io"
+        "sarah.gupta@pulsecloud.io",
+        "manoj.rao@pulsecloud.io"
       ],
       "ccEmails": [
         "rachel.wu@finscale.io"
@@ -113,7 +113,7 @@
       "subject": "Priority shift: SOC2 Type II audit & VPC runners",
       "sentAt": "2026-10-22T18:05:00Z",
       "snippet": "Quick update: our board moved up our enterprise tier launch...",
-      "bodyText": "[EXTERNAL] Do not click links unless you recognize the sender.\n\nHi Sarah and Marcus,\n\nQuick update from our exec sync: our board moved up our enterprise banking launch to Q1, so SOC2 Type II compliance and immutable audit logs have jumped ahead of raw build speed as our #1 priority.\n\nBecause of regulated customer data, we must keep build execution inside our own AWS VPC runners \u2014 SaaS-hosted multi-tenant runners are a non-starter for our CISO (Rachel, CC'd). Can PulseCloud support self-hosted VPC agents without manual patching headaches?\n\nSent from my iPhone\n\n--\nCONFIDENTIALITY NOTICE: This e-mail message, including any attachments, is for the sole use of the intended recipient(s) and may contain confidential and privileged information. Any unauthorized review, use, disclosure or distribution is prohibited. FinScale Financial Technologies Inc.",
+      "bodyText": "[EXTERNAL] Do not click links unless you recognize the sender.\n\nHi Sarah and Manoj  ,\n\nQuick update from our exec sync: our board moved up our enterprise banking launch to Q1, so SOC2 Type II compliance and immutable audit logs have jumped ahead of raw build speed as our #1 priority.\n\nBecause of regulated customer data, we must keep build execution inside our own AWS VPC runners \u2014 SaaS-hosted multi-tenant runners are a non-starter for our CISO (Rachel, CC'd). Can PulseCloud support self-hosted VPC agents without manual patching headaches?\n\nSent from my iPhone\n\n--\nCONFIDENTIALITY NOTICE: This e-mail message, including any attachments, is for the sole use of the intended recipient(s) and may contain confidential and privileged information. Any unauthorized review, use, disclosure or distribution is prohibited. FinScale Financial Technologies Inc.",
       "isInbound": true,
       "attachments": [
         "finscale_security_checklist_v2.pdf"
@@ -123,21 +123,21 @@
       "id": "eml_elena_3",
       "threadId": "thr_elena_security",
       "rfcMessageId": "<msg-marcus-003@pulsecloud.io>",
-      "mailboxUserId": "usr_marcus",
+      "mailboxUserId": "usr_manoj",
       "gmailId": "gm_m_2003",
-      "fromEmail": "marcus.vance@pulsecloud.io",
-      "fromName": "Marcus Vance",
+      "fromEmail": "manoj.rao@pulsecloud.io",
+      "fromName": "Manoj Rao",
       "toEmails": [
         "elena.rostova@finscale.io"
       ],
       "ccEmails": [
-        "sarah.jenkins@pulsecloud.io",
+        "sarah.gupta@pulsecloud.io",
         "rachel.wu@finscale.io"
       ],
       "subject": "Re: Priority shift: SOC2 Type II audit & VPC runners",
       "sentAt": "2026-10-23T14:10:00Z",
       "snippet": "Yes \u2014 attached is our Terraform module for auto-updating VPC agents...",
-      "bodyText": "Hi Elena,\n\nYes \u2014 attached is our Terraform module for auto-updating VPC agents with zero manual SSH patching. Let's walk through it in next week's architecture review.\n\nBest,\nMarcus\n\n-----Original Message-----\nFrom: Elena Rostova <elena.rostova@finscale.io>\nSent: Thursday, October 22, 2026 6:05 PM\nSubject: Priority shift: SOC2 Type II audit & VPC runners\n> Quick update from our exec sync: our board moved up our enterprise banking launch...",
+      "bodyText": "Hi Elena,\n\nYes \u2014 attached is our Terraform module for auto-updating VPC agents with zero manual SSH patching. Let's walk through it in next week's architecture review.\n\nBest,\nManoj\n\n-----Original Message-----\nFrom: Elena Rostova <elena.rostova@finscale.io>\nSent: Thursday, October 22, 2026 6:05 PM\nSubject: Priority shift: SOC2 Type II audit & VPC runners\n> Quick update from our exec sync: our board moved up our enterprise banking launch...",
       "isInbound": false,
       "attachments": [
         "pulsecloud_vpc_terraform.md"
@@ -152,16 +152,16 @@
       "fromEmail": "rachel.wu@finscale.io",
       "fromName": "Rachel Wu",
       "toEmails": [
-        "marcus.vance@pulsecloud.io"
+        "manoj.rao@pulsecloud.io"
       ],
       "ccEmails": [
         "elena.rostova@finscale.io",
-        "sarah.jenkins@pulsecloud.io"
+        "sarah.gupta@pulsecloud.io"
       ],
       "subject": "Re: Priority shift: SOC2 Type II audit & VPC runners",
       "sentAt": "2026-11-05T19:30:00Z",
       "snippet": "From Infosec side, our biggest blocker is SSO SCIM provisioning...",
-      "bodyText": "[EXTERNAL]\n\nMarcus \u2014 From the Infosec side, our biggest blocker before signing off is Okta SCIM group-sync and 7-year audit log retention. Also, Elena is out at KubeCon next week so security sign-off falls on my desk until Nov 16.\n\nRachel Wu\nCISO, FinScale\n\n--\nCONFIDENTIALITY NOTICE: This e-mail message, including any attachments, is for the sole use of the intended recipient(s) and may contain confidential and privileged information. Any unauthorized review, use, disclosure or distribution is prohibited. FinScale Financial Technologies Inc.",
+      "bodyText": "[EXTERNAL]\n\nManoj \u2014 From the Infosec side, our biggest blocker before signing off is Okta SCIM group-sync and 7-year audit log retention. Also, Elena is out at KubeCon next week so security sign-off falls on my desk until Nov 16.\n\nRachel Wu\nCISO, FinScale\n\n--\nCONFIDENTIALITY NOTICE: This e-mail message, including any attachments, is for the sole use of the intended recipient(s) and may contain confidential and privileged information. Any unauthorized review, use, disclosure or distribution is prohibited. FinScale Financial Technologies Inc.",
       "isInbound": true,
       "attachments": []
     },
@@ -174,7 +174,7 @@
       "fromEmail": "calendar-notification@google.com",
       "fromName": "Google Calendar",
       "toEmails": [
-        "sarah.jenkins@pulsecloud.io"
+        "sarah.gupta@pulsecloud.io"
       ],
       "ccEmails": [],
       "subject": "Accepted: FinScale Architecture Deep Dive @ Tue Nov 17, 2026 10am",
@@ -193,15 +193,15 @@
       "fromEmail": "elena.rostova@finscale.io",
       "fromName": "Elena Rostova",
       "toEmails": [
-        "sarah.jenkins@pulsecloud.io"
+        "sarah.gupta@pulsecloud.io"
       ],
       "ccEmails": [
-        "marcus.vance@pulsecloud.io"
+        "manoj.rao@pulsecloud.io"
       ],
       "subject": "Re: Commercial Proposal & Pilot Scope",
       "sentAt": "2026-11-24T17:45:00Z",
       "snippet": "Thanks for keeping the proposal to two pages. One concern on pricing...",
-      "bodyText": "[EXTERNAL]\n\nSarah,\n\nThanks for keeping the proposal to two pages \u2014 super easy to review with my team. One big concern: your per-seat pricing tier penalizes occasional reviewers in QA and Compliance. We need usage-based pricing or free read-only audit seats, otherwise CFO approval will stall.\n\nBest,\nElena\n\n--\nCONFIDENTIALITY NOTICE: This e-mail message, including any attachments, is for the sole use of the intended recipient(s) and may contain confidential and privileged information. Any unauthorized review, use, disclosure or distribution is prohibited. FinScale Financial Technologies Inc.\n\nOn Tue, Nov 24, 2026 at 9:00 AM Sarah Jenkins wrote:\n> Hi Elena, attached is our two-page commercial proposal...",
+      "bodyText": "[EXTERNAL]\n\nSarah,\n\nThanks for keeping the proposal to two pages \u2014 super easy to review with my team. One big concern: your per-seat pricing tier penalizes occasional reviewers in QA and Compliance. We need usage-based pricing or free read-only audit seats, otherwise CFO approval will stall.\n\nBest,\nElena\n\n--\nCONFIDENTIALITY NOTICE: This e-mail message, including any attachments, is for the sole use of the intended recipient(s) and may contain confidential and privileged information. Any unauthorized review, use, disclosure or distribution is prohibited. FinScale Financial Technologies Inc.\n\nOn Tue, Nov 24, 2026 at 9:00 AM Sarah Gupta wrote:\n> Hi Elena, attached is our two-page commercial proposal...",
       "isInbound": true,
       "attachments": []
     },
@@ -214,7 +214,7 @@
       "fromEmail": "liam@veridianhealth.com",
       "fromName": "Liam O'Connor",
       "toEmails": [
-        "sarah.jenkins@pulsecloud.io"
+        "sarah.gupta@pulsecloud.io"
       ],
       "ccEmails": [
         "priya.patel@pulsecloud.io"
@@ -236,13 +236,13 @@
       "fromName": "Liam O'Connor",
       "toEmails": [
         "priya.patel@pulsecloud.io",
-        "sarah.jenkins@pulsecloud.io"
+        "sarah.gupta@pulsecloud.io"
       ],
       "ccEmails": [],
       "subject": "Re: Clinical data pipeline reliability & HIPAA needs",
       "sentAt": "2026-11-12T20:00:00Z",
       "snippet": "Loved the sandbox demo. Running 16 miles Saturday for Boston Marathon prep...",
-      "bodyText": "[EXTERNAL]\n\nPriya and Sarah,\n\nLoved the sandbox demo today. If we can cut pipeline triage time in half before Q1 hospital onboarding, I have budget carved out under clinical operations.\n\nOff-topic: thanks for the Boston Marathon training tips, Priya! Running 16 miles along the Charles this Saturday morning to stay on pace for April.\n\nBest,\nLiam\n\nBest,\nSarah Jenkins | Enterprise AE, PulseCloud\nBook time on my calendar: https://cal.pulsecloud.io/sarah",
+      "bodyText": "[EXTERNAL]\n\nPriya and Sarah,\n\nLoved the sandbox demo today. If we can cut pipeline triage time in half before Q1 hospital onboarding, I have budget carved out under clinical operations.\n\nOff-topic: thanks for the Boston Marathon training tips, Priya! Running 16 miles along the Charles this Saturday morning to stay on pace for April.\n\nBest,\nLiam\n\nBest,\nSarah Gupta | Enterprise AE, PulseCloud\nBook time on my calendar: https://cal.pulsecloud.io/sarah",
       "isInbound": true,
       "attachments": []
     },
@@ -255,7 +255,7 @@
       "fromEmail": "liam@veridianhealth.com",
       "fromName": "Liam O'Connor",
       "toEmails": [
-        "sarah.jenkins@pulsecloud.io"
+        "sarah.gupta@pulsecloud.io"
       ],
       "ccEmails": [],
       "subject": "Automatic reply: Following up on BAA draft",
@@ -274,7 +274,7 @@
       "fromEmail": "maya.lin@orbitrobotics.ai",
       "fromName": "Maya Lin",
       "toEmails": [
-        "sarah.jenkins@pulsecloud.io"
+        "sarah.gupta@pulsecloud.io"
       ],
       "ccEmails": [],
       "subject": "Sandbox request from re:Invent chat",
@@ -293,8 +293,8 @@
       "fromEmail": "david.kim@pulsecloud.io",
       "fromName": "David Kim",
       "toEmails": [
-        "sarah.jenkins@pulsecloud.io",
-        "marcus.vance@pulsecloud.io"
+        "sarah.gupta@pulsecloud.io",
+        "manoj.rao@pulsecloud.io"
       ],
       "ccEmails": [],
       "subject": "Monday Pipeline Review & Forecast Call",
@@ -308,12 +308,12 @@
       "id": "eml_noise_2",
       "threadId": "thr_saas_alert",
       "rfcMessageId": "<noise-002@aws-billing.example.com>",
-      "mailboxUserId": "usr_marcus",
+      "mailboxUserId": "usr_manoj",
       "gmailId": "gm_m_9002",
       "fromEmail": "noreply@aws-billing.example.com",
       "fromName": "AWS Billing",
       "toEmails": [
-        "marcus.vance@pulsecloud.io"
+        "manoj.rao@pulsecloud.io"
       ],
       "ccEmails": [],
       "subject": "Your November AWS Invoice is Ready",
@@ -332,7 +332,7 @@
       "fromEmail": "jordan.blake@zenithretail.com",
       "fromName": "Jordan Blake",
       "toEmails": [
-        "sarah.jenkins@pulsecloud.io"
+        "sarah.gupta@pulsecloud.io"
       ],
       "ccEmails": [],
       "subject": "Zenith Retail Q1 Renewal",
@@ -356,12 +356,12 @@
     },
     {
       "emailId": "eml_elena_2b",
-      "userId": "usr_marcus",
+      "userId": "usr_manoj",
       "gmailId": "gm_m_2002"
     },
     {
       "emailId": "eml_elena_3",
-      "userId": "usr_marcus",
+      "userId": "usr_manoj",
       "gmailId": "gm_m_2003"
     },
     {
@@ -386,7 +386,7 @@
     },
     {
       "emailId": "eml_elena_6",
-      "userId": "usr_marcus",
+      "userId": "usr_manoj",
       "gmailId": "gm_m_2006"
     },
     {
@@ -426,7 +426,7 @@
     },
     {
       "emailId": "eml_noise_2",
-      "userId": "usr_marcus",
+      "userId": "usr_manoj",
       "gmailId": "gm_m_9002"
     },
     {
@@ -490,12 +490,12 @@
       "attendees": [
         "Elena Rostova (FinScale)",
         "Rachel Wu (FinScale CISO)",
-        "Marcus Vance (PulseCloud)",
-        "Sarah Jenkins (PulseCloud)"
+        "Manoj Rao (PulseCloud)",
+        "Sarah Gupta (PulseCloud)"
       ],
       "ownerUserIds": [
         "usr_sarah",
-        "usr_marcus"
+        "usr_manoj"
       ]
     },
     {
@@ -506,7 +506,7 @@
       "attendees": [
         "Liam O'Connor (Veridian Health)",
         "Priya Patel (PulseCloud)",
-        "Sarah Jenkins (PulseCloud)"
+        "Sarah Gupta (PulseCloud)"
       ],
       "ownerUserIds": [
         "usr_sarah",
@@ -520,7 +520,7 @@
       "meetingId": "mtg_elena_1",
       "ordinal": 1,
       "participantId": "part_s1",
-      "speakerName": "Sarah Jenkins",
+      "speakerName": "Sarah Gupta",
       "speakerUserId": "usr_sarah",
       "text": "Thanks everyone for joining. Let's walk through the VPC agent Terraform setup and audit log exports.",
       "startTime": "00:00:12",
@@ -542,8 +542,8 @@
       "meetingId": "mtg_elena_1",
       "ordinal": 3,
       "participantId": "part_m1",
-      "speakerName": "Marcus",
-      "speakerUserId": "usr_marcus",
+      "speakerName": "Manoj",
+      "speakerUserId": "usr_manoj",
       "text": "Makes complete sense. We can start with 3 non-critical services in staging for week one and auto-push immutable logs to your S3 bucket.",
       "startTime": "00:00:48",
       "endTime": "00:01:02"
@@ -609,7 +609,7 @@
       "id": "ins_elena_1",
       "contactId": "cnt_elena",
       "userId": "usr_sarah",
-      "authorName": "Sarah Jenkins",
+      "authorName": "Sarah Gupta",
       "kind": "NOTE",
       "text": "Heard from an old colleague that Elena hates anything self-hosted and only wants pure SaaS tools.",
       "isPrivate": false,
@@ -618,8 +618,8 @@
     {
       "id": "ins_elena_feedback",
       "contactId": "cnt_elena",
-      "userId": "usr_marcus",
-      "authorName": "Marcus Vance",
+      "userId": "usr_manoj",
+      "authorName": "Manoj Rao",
       "kind": "FEEDBACK",
       "text": "Correction to Sarah's Sept note: Elena does NOT hate self-hosted. Her CISO mandates VPC runners; she only dislikes manual patching overhead.",
       "isPrivate": false,
@@ -629,7 +629,7 @@
       "id": "ins_elena_rumor",
       "contactId": "cnt_elena",
       "userId": "usr_sarah",
-      "authorName": "Sarah Jenkins",
+      "authorName": "Sarah Gupta",
       "kind": "NOTE",
       "text": "Unconfirmed rumor: FinScale might be getting acquired by Stripe next month.",
       "isPrivate": false,
@@ -649,7 +649,7 @@
       "id": "ins_maya_1",
       "contactId": "cnt_maya",
       "userId": "usr_sarah",
-      "authorName": "Sarah Jenkins",
+      "authorName": "Sarah Gupta",
       "kind": "NOTE",
       "text": "Met Maya briefly at AWS re:Invent booth. Wants a sandbox next week; didn't discuss budget, timeline, or buying committee yet.",
       "isPrivate": false,
@@ -673,10 +673,10 @@
           "fromEmail": "elena.rostova@finscale.io",
           "fromName": "Elena Rostova",
           "toEmails": [
-            "sarah.jenkins@pulsecloud.io"
+            "sarah.gupta@pulsecloud.io"
           ],
           "ccEmails": [
-            "marcus.vance@pulsecloud.io"
+            "manoj.rao@pulsecloud.io"
           ],
           "subject": "Re: Commercial Proposal & Pilot Scope",
           "sentAt": "2026-12-10T16:15:00Z",
@@ -687,7 +687,7 @@
         },
         "mailboxUserIds": [
           "usr_sarah",
-          "usr_marcus"
+          "usr_manoj"
         ]
       }
     },
@@ -712,7 +712,7 @@
           "id": "ins_elena_private_deal",
           "contactId": "cnt_elena",
           "userId": "usr_sarah",
-          "authorName": "Sarah Jenkins",
+          "authorName": "Sarah Gupta",
           "kind": "NOTE",
           "text": "Private AE note: David Kim approved up to 18% multi-year discount for Elena if she signs before Jan 31.",
           "isPrivate": true,
@@ -794,7 +794,7 @@
           "fromEmail": "elena.rostova@finscale.io",
           "fromName": "Elena Rostova",
           "toEmails": [
-            "sarah.jenkins@pulsecloud.io"
+            "sarah.gupta@pulsecloud.io"
           ],
           "ccEmails": [],
           "subject": "Out of Office AutoReply: Tuesday sync",
@@ -814,13 +814,13 @@
       "seq": 7,
       "eventType": "INSIGHT_ADDED",
       "contactId": "cnt_maya",
-      "description": "Marcus adds FEEDBACK on sparse contact Maya Lin (Snowflake + AWS stack).",
+      "description": "Manoj adds FEEDBACK on sparse contact Maya Lin (Snowflake + AWS stack).",
       "payload": {
         "insight": {
           "id": "ins_maya_feedback",
           "contactId": "cnt_maya",
-          "userId": "usr_marcus",
-          "authorName": "Marcus Vance",
+          "userId": "usr_manoj",
+          "authorName": "Manoj Rao",
           "kind": "FEEDBACK",
           "text": "Spoke with Maya's ops lead during sandbox setup: Orbit Robotics runs on AWS EKS + Snowflake and needs SOC2 Type II report before production.",
           "isPrivate": false,
@@ -844,7 +844,7 @@
           "fromEmail": "maya.lin@orbitrobotics.ai",
           "fromName": "Maya Lin",
           "toEmails": [
-            "sarah.jenkins@pulsecloud.io"
+            "sarah.gupta@pulsecloud.io"
           ],
           "ccEmails": [
             "hannah.cho@orbitrobotics.ai"

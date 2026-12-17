@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TOKEN_DIR = ROOT / 'gmail_tokens'
 REDIRECT = 'http://localhost:8000/api/gmail/callback'
 SCOPE = 'https://www.googleapis.com/auth/gmail.readonly'
+MEET_SCOPES = {'https://www.googleapis.com/auth/calendar.events.readonly', 'https://www.googleapis.com/auth/drive.meet.readonly'}
 # OAuth requests are short lived and intentionally lost on backend restart.
 pending: dict[str, tuple[str, str, float]] = {}
 
@@ -86,7 +87,12 @@ async def access_token(user_id):
 @router.get('/status/{user_id}')
 def status(user_id: str):
     user_row(user_id)
-    return {'connected': token_path(user_id).exists()}
+    path = token_path(user_id)
+    try:
+        scopes = set(json.loads(path.read_text()).get('scope', '').split())
+    except (OSError, ValueError):
+        scopes = set()
+    return {'connected': path.exists(), 'meet_sync_enabled': MEET_SCOPES.issubset(scopes)}
 
 
 @router.post('/connect/{user_id}')
@@ -102,7 +108,7 @@ def connect(user_id: str):
         if value[2] < now:
             pending.pop(key, None)
     pending[state] = (user_id, verifier, now + 600)
-    query = urlencode({'client_id': client_id, 'redirect_uri': REDIRECT, 'response_type': 'code', 'scope': SCOPE, 'access_type': 'offline', 'prompt': 'consent', 'state': state, 'code_challenge': challenge, 'code_challenge_method': 'S256', 'login_hint': user['email']})
+    query = urlencode({'client_id': client_id, 'redirect_uri': REDIRECT, 'response_type': 'code', 'scope': ' '.join([SCOPE, *sorted(MEET_SCOPES)]), 'access_type': 'offline', 'prompt': 'consent', 'state': state, 'code_challenge': challenge, 'code_challenge_method': 'S256', 'login_hint': user['email']})
     return {'authorization_url': 'https://accounts.google.com/o/oauth2/v2/auth?' + query}
 
 

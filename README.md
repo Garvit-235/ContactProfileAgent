@@ -6,6 +6,7 @@ A local sales preparation tool that builds contact profiles from emails, meeting
 
 - Contact profiles with evidence citations and source inspection.
 - Incremental extraction and profile refreshes when source material changes.
+- Automatically import available Google Meet transcripts attached to recent Calendar events and update profiles of matching invited contacts.
 - Teammate notes and corrections, including private notes in the demo interface.
 - Synthetic CRM data and simulated events for exploring the workflow.
 - Optional read-only Gmail sync for a selected contact.
@@ -53,7 +54,7 @@ Open http://localhost:5173. The backend runs at http://localhost:8000 and its AP
 
 ### Synthetic data
 
-The checked-in `backend/data/synthetic_crm.json` is the default seed. To regenerate that file from the project root, run `python backend/data/generate_dataset.py`. This overwrites the JSON file; it does not replace an existing database. The generator currently references a missing user (`usr_marcus`), so loading regenerated data fails a foreign-key check until that fixture is corrected. The demo reset also removes imported messages and custom contacts and users.
+The checked-in `backend/data/synthetic_crm.json` is the default seed. To regenerate that file from the project root, run `python backend/data/generate_dataset.py`. This overwrites the JSON file; it does not replace an existing database. The demo reset also removes imported messages and custom contacts and users.
 
 ## Architecture and cost
 
@@ -76,9 +77,11 @@ SQLite, local files, and an in-process queue keep the demo easy to run, but limi
 
 ## Gmail integration
 
-Gmail is optional. Enable the Gmail API in Google Cloud, configure the OAuth consent screen, and create an OAuth client with `http://localhost:8000/api/gmail/callback` as an authorized redirect URI. Place the downloaded credentials at `backend/gmail_credentials.json`. For an external app in testing, add your Gmail address as a test user.
+Gmail is optional. Enable the Gmail API, Google Calendar API, and Google Drive API in Google Cloud, configure the OAuth consent screen, and create an OAuth client with `http://localhost:8000/api/gmail/callback` as an authorized redirect URI. Place the downloaded credentials at `backend/gmail_credentials.json`. For an external app in testing, add your Gmail address as a test user.
 
 In the app, create and select a user whose email matches the Gmail account, connect Gmail, then open a contact and sync. Sync reads up to 50 recent matching messages; attachments and HTML-only messages are skipped. Imported content may be sent to the configured LLM provider during profile refresh.
+
+Automatic transcript sync runs every five minutes while the backend is running and looks back 30 days. It matches Calendar invitee email addresses to existing contacts, and imports accessible Google Docs attachments whose titles contain “transcript” on Google Meet events. A transcript must have been enabled and attached by Google. Existing Gmail connections must disconnect and reconnect to grant Calendar and Meet-created Drive file access. Imported transcripts are visible to the connected user and may be sent to the configured LLM. Matching uses invitees, who may not have attended; speaker labels are unverified.
 
 Tokens are stored locally in `backend/gmail_tokens/` and ignored by Git. Disconnecting removes the local token; revoke access in your Google account to invalidate it. Imported messages remain in the local database.
 

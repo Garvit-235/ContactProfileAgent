@@ -87,7 +87,7 @@ def test_prepare_contact_sources_filters_noise_and_reduces_chars(tmp_path: Path)
 
     # Verify multi-mailbox owners survived deduplication
     multi_owner = [i for i in elena_report.items if i.source_id == "eml_elena_2a"][0]
-    assert multi_owner.owner_user_ids == ["usr_marcus", "usr_sarah"]
+    assert multi_owner.owner_user_ids == ["usr_manoj", "usr_sarah"]
 
     liam_report = prepare_contact_sources("cnt_liam", db_path=db_file)
     assert liam_report.noise_emails_skipped == 1  # eml_liam_ooo

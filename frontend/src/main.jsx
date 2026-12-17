@@ -73,7 +73,7 @@ function App() {
       window.history.replaceState({}, '', window.location.pathname);
     }
   }, []);
-  useEffect(() => { setGmailConnected(false); if (viewer) api(`/gmail/status/${encodeURIComponent(viewer)}`).then(r => setGmailConnected(r.connected)).catch(e => setError(e.message)); }, [viewer]);
+  useEffect(() => { setGmailConnected(false); if (viewer) api(`/gmail/status/${encodeURIComponent(viewer)}`).then(r => { setGmailConnected(r.connected); if (r.connected && !r.meet_sync_enabled) setNotice('Reconnect Gmail to enable automatic Google Meet transcript sync.'); }).catch(e => setError(e.message)); }, [viewer]);
   useEffect(() => { loadBase().catch(e => setError(e.message)); }, [viewer]);
   useEffect(() => { selectionRef.current = { id: selected, user: viewer }; requestRef.current++; setProfile(null); setNotes([]); loadSelected().catch(e => setError(e.message)); }, [selected, viewer]);
   useEffect(() => { if (page !== 'Team notes' || !contacts.length) return; Promise.all(contacts.map(c => api(`/contacts/${c.id}/insights?viewer_user_id=${encodeURIComponent(viewer)}`).then(items => items.map(item => ({ ...item, contact: c }))))).then(groups => setTeamNotes(groups.flat().sort((a,b) => b.updated_at.localeCompare(a.updated_at)))).catch(e => setError(e.message)); }, [page, contacts, viewer]);

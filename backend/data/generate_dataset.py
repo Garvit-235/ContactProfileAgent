@@ -85,7 +85,7 @@ def build_synthetic_dataset() -> dict[str, Any]:
     )
 
     footer_pulse = (
-        "\n\nBest,\nSarah Jenkins | Enterprise AE, PulseCloud\n"
+        "\n\nBest,\nSarah Gupta | Enterprise AE, PulseCloud\n"
         "Book time on my calendar: https://cal.pulsecloud.io/sarah"
     )
 
@@ -101,7 +101,7 @@ def build_synthetic_dataset() -> dict[str, Any]:
             "gmailId": "gm_s_1001",
             "fromEmail": "elena.rostova@finscale.io",
             "fromName": "Elena Rostova",
-            "toEmails": ["sarah.jenkins@pulsecloud.io"],
+            "toEmails": ["sarah.gupta@pulsecloud.io"],
             "ccEmails": [],
             "subject": "Re: PulseCloud Platform Evaluation - Q4 Roadmap",
             "sentAt": "2026-09-14T16:20:00Z",
@@ -116,7 +116,7 @@ def build_synthetic_dataset() -> dict[str, Any]:
                 "before hopping on Zoom.\n\n"
                 "Thanks,\nElena"
                 + footer_finscale
-                + "\n\nOn Mon, Sep 14, 2026 at 8:15 AM Sarah Jenkins <sarah.jenkins@pulsecloud.io> wrote:\n"
+                + "\n\nOn Mon, Sep 14, 2026 at 8:15 AM Sarah Gupta <sarah.gupta@pulsecloud.io> wrote:\n"
                 "> Hi Elena,\n"
                 "> Great connecting last week. What are your main platform goals for Q4?\n"
                 "> Best, Sarah"
@@ -156,11 +156,11 @@ def build_synthetic_dataset() -> dict[str, Any]:
             "attachments": ["finscale_security_checklist_v2.pdf"],
         },
         {
-            # Duplicate mailbox delivery of <msg-elena-002@finscale.io> in Marcus's inbox!
+            # Duplicate mailbox delivery of <msg-elena-002@finscale.io> in Manoj's inbox!
             "id": "eml_elena_2b",
             "threadId": "thr_elena_security",
             "rfcMessageId": "<msg-elena-002@finscale.io>",
-            "mailboxUserId": "usr_marcus",
+            "mailboxUserId": "usr_manoj",
             "gmailId": "gm_m_2002",
             "fromEmail": "elena.rostova@finscale.io",
             "fromName": "Elena Rostova",
@@ -230,7 +230,7 @@ def build_synthetic_dataset() -> dict[str, Any]:
             "snippet": "From Infosec side, our biggest blocker is SSO SCIM provisioning...",
             "bodyText": (
                 "[EXTERNAL]\n\n"
-                "Marcus — From the Infosec side, our biggest blocker before signing off is Okta SCIM "
+                "Manoj — From the Infosec side, our biggest blocker before signing off is Okta SCIM "
                 "group-sync and 7-year audit log retention. Also, Elena is out at KubeCon next week "
                 "so security sign-off falls on my desk until Nov 16.\n\n"
                 "Rachel Wu\nCISO, FinScale"
@@ -491,8 +491,8 @@ def build_synthetic_dataset() -> dict[str, Any]:
             "attendees": [
                 "Elena Rostova (FinScale)",
                 "Rachel Wu (FinScale CISO)",
-                "Marcus Vance (PulseCloud)",
-                "Sarah Jenkins (PulseCloud)",
+                "Manoj Rao (PulseCloud)",
+                "Sarah Gupta (PulseCloud)",
             ],
             "ownerUserIds": ["usr_sarah", "usr_manoj"],
         },
@@ -504,7 +504,7 @@ def build_synthetic_dataset() -> dict[str, Any]:
             "attendees": [
                 "Liam O'Connor (Veridian Health)",
                 "Priya Patel (PulseCloud)",
-                "Sarah Jenkins (PulseCloud)",
+                "Sarah Gupta (PulseCloud)",
             ],
             "ownerUserIds": ["usr_sarah", "usr_priya"],
         },
@@ -517,7 +517,7 @@ def build_synthetic_dataset() -> dict[str, Any]:
             "meetingId": "mtg_elena_1",
             "ordinal": 1,
             "participantId": "part_s1",
-            "speakerName": "Sarah Jenkins",
+            "speakerName": "Sarah Gupta",
             "speakerUserId": "usr_sarah",
             "text": "Thanks everyone for joining. Let's walk through the VPC agent Terraform setup and audit log exports.",
             "startTime": "00:00:12",
@@ -539,7 +539,7 @@ def build_synthetic_dataset() -> dict[str, Any]:
             "meetingId": "mtg_elena_1",
             "ordinal": 3,
             "participantId": "part_m1",
-            "speakerName": "Marcus",
+            "speakerName": "Manoj",
             "speakerUserId": "usr_manoj",
             "text": "Makes complete sense. We can start with 3 non-critical services in staging for week one and auto-push immutable logs to your S3 bucket.",
             "startTime": "00:00:48",
@@ -609,7 +609,7 @@ def build_synthetic_dataset() -> dict[str, Any]:
             "id": "ins_elena_1",
             "contactId": "cnt_elena",
             "userId": "usr_sarah",
-            "authorName": "Sarah Jenkins",
+            "authorName": "Sarah Gupta",
             "kind": "NOTE",
             "text": "Heard from an old colleague that Elena hates anything self-hosted and only wants pure SaaS tools.",
             "isPrivate": False,
@@ -629,7 +629,7 @@ def build_synthetic_dataset() -> dict[str, Any]:
             "id": "ins_elena_rumor",
             "contactId": "cnt_elena",
             "userId": "usr_sarah",
-            "authorName": "Sarah Jenkins",
+            "authorName": "Sarah Gupta",
             "kind": "NOTE",
             "text": "Unconfirmed rumor: FinScale might be getting acquired by Stripe next month.",
             "isPrivate": False,
@@ -651,7 +651,7 @@ def build_synthetic_dataset() -> dict[str, Any]:
             "id": "ins_maya_1",
             "contactId": "cnt_maya",
             "userId": "usr_sarah",
-            "authorName": "Sarah Jenkins",
+            "authorName": "Sarah Gupta",
             "kind": "NOTE",
             "text": "Met Maya briefly at AWS re:Invent booth. Wants a sandbox next week; didn't discuss budget, timeline, or buying committee yet.",
             "isPrivate": False,
@@ -675,8 +675,8 @@ def build_synthetic_dataset() -> dict[str, Any]:
                     "gmailId": "gm_s_1007",
                     "fromEmail": "elena.rostova@finscale.io",
                     "fromName": "Elena Rostova",
-                    "toEmails": ["sarah.jenkins@pulsecloud.io"],
-                    "ccEmails": ["marcus.vance@pulsecloud.io"],
+                    "toEmails": ["sarah.gupta@pulsecloud.io"],
+                    "ccEmails": ["manoj.rao@pulsecloud.io"],
                     "subject": "Re: Commercial Proposal & Pilot Scope",
                     "sentAt": "2026-12-10T16:15:00Z",
                     "snippet": "Quick update after finance review: CFO froze discretionary AI add-ons...",
@@ -718,7 +718,7 @@ def build_synthetic_dataset() -> dict[str, Any]:
                     "id": "ins_elena_private_deal",
                     "contactId": "cnt_elena",
                     "userId": "usr_sarah",
-                    "authorName": "Sarah Jenkins",
+                    "authorName": "Sarah Gupta",
                     "kind": "NOTE",
                     "text": "Private AE note: David Kim approved up to 18% multi-year discount for Elena if she signs before Jan 31.",
                     "isPrivate": True,
@@ -794,7 +794,7 @@ def build_synthetic_dataset() -> dict[str, Any]:
                     "gmailId": "gm_s_1008",
                     "fromEmail": "elena.rostova@finscale.io",
                     "fromName": "Elena Rostova",
-                    "toEmails": ["sarah.jenkins@pulsecloud.io"],
+                    "toEmails": ["sarah.gupta@pulsecloud.io"],
                     "ccEmails": [],
                     "subject": "Out of Office AutoReply: Tuesday sync",
                     "sentAt": "2026-12-13T09:00:00Z",
@@ -811,13 +811,13 @@ def build_synthetic_dataset() -> dict[str, Any]:
             "seq": 7,
             "eventType": "INSIGHT_ADDED",
             "contactId": "cnt_maya",
-            "description": "Marcus adds FEEDBACK on sparse contact Maya Lin (Snowflake + AWS stack).",
+            "description": "Manoj adds FEEDBACK on sparse contact Maya Lin (Snowflake + AWS stack).",
             "payload": {
                 "insight": {
                     "id": "ins_maya_feedback",
                     "contactId": "cnt_maya",
-                    "userId": "usr_marcus",
-                    "authorName": "Marcus Vance",
+                    "userId": "usr_manoj",
+                    "authorName": "Manoj Rao",
                     "kind": "FEEDBACK",
                     "text": "Spoke with Maya's ops lead during sandbox setup: Orbit Robotics runs on AWS EKS + Snowflake and needs SOC2 Type II report before production.",
                     "isPrivate": False,
@@ -840,7 +840,7 @@ def build_synthetic_dataset() -> dict[str, Any]:
                     "gmailId": "gm_s_4002",
                     "fromEmail": "maya.lin@orbitrobotics.ai",
                     "fromName": "Maya Lin",
-                    "toEmails": ["sarah.jenkins@pulsecloud.io"],
+                    "toEmails": ["sarah.gupta@pulsecloud.io"],
                     "ccEmails": ["hannah.cho@orbitrobotics.ai"],
                     "subject": "Re: Sandbox request from re:Invent chat",
                     "sentAt": "2026-12-15T18:10:00Z",

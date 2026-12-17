@@ -97,26 +97,26 @@ def test_contacts_refresh_notes_crud_and_sources(api_client: TestClient) -> None
     ins_id = created.json()["id"]
 
     sarah_notes = api_client.get('/api/contacts/cnt_maya/insights?viewer_user_id=usr_sarah').json()
-    marcus_notes = api_client.get('/api/contacts/cnt_maya/insights?viewer_user_id=usr_marcus').json()
+    manoj_notes = api_client.get('/api/contacts/cnt_maya/insights?viewer_user_id=usr_manoj').json()
     assert any(note['id'] == ins_id for note in sarah_notes)
-    assert all(note['id'] != ins_id for note in marcus_notes)
+    assert all(note['id'] != ins_id for note in manoj_notes)
     sarah_contacts = api_client.get('/api/contacts?viewer_user_id=usr_sarah').json()
-    marcus_contacts = api_client.get('/api/contacts?viewer_user_id=usr_marcus').json()
+    manoj_contacts = api_client.get('/api/contacts?viewer_user_id=usr_manoj').json()
     sarah_count = next(c['insight_count'] for c in sarah_contacts if c['id'] == 'cnt_maya')
-    marcus_count = next(c['insight_count'] for c in marcus_contacts if c['id'] == 'cnt_maya')
-    assert sarah_count == marcus_count + 1
+    manoj_count = next(c['insight_count'] for c in manoj_contacts if c['id'] == 'cnt_maya')
+    assert sarah_count == manoj_count + 1
 
-    # Source inspection allows Sarah and redacts Marcus
+    # Source inspection allows Sarah and redacts Manoj
     sarah_src = api_client.get(
         f"/api/sources/insight/{ins_id}?viewer_user_id=usr_sarah"
     ).json()
-    marcus_src = api_client.get(
-        f"/api/sources/insight/{ins_id}?viewer_user_id=usr_marcus"
+    manoj_src = api_client.get(
+        f"/api/sources/insight/{ins_id}?viewer_user_id=usr_manoj"
     ).json()
     assert sarah_src["restricted"] is False
     assert "12% pricing flexibility" in sarah_src["content"]
-    assert marcus_src["restricted"] is True
-    assert "12%" not in marcus_src["content"]
+    assert manoj_src["restricted"] is True
+    assert "12%" not in manoj_src["content"]
 
     # Edit note -> version increments
     edited = api_client.patch(

@@ -1,10 +1,31 @@
 """Verification tests for Chunk 2: synthetic dataset generator and SQLite seeder."""
 
+import json
 from pathlib import Path
 
 from app.db import db_session
 from app.ingestion.loader import load_dataset_into_db
-from data.generate_dataset import build_synthetic_dataset
+from data.generate_dataset import DEFAULT_OUTPUT_PATH, build_synthetic_dataset
+
+
+def test_generated_and_checked_in_datasets_have_valid_user_references() -> None:
+    dataset = build_synthetic_dataset()
+    assert json.loads(DEFAULT_OUTPUT_PATH.read_text()) == dataset
+    user_ids = {user["id"] for user in dataset["users"]}
+
+    def check_references(value: object) -> None:
+        if isinstance(value, dict):
+            for key, item in value.items():
+                if key in {"userId", "mailboxUserId", "speakerUserId"} and item is not None:
+                    assert item in user_ids
+                elif key in {"ownerUserIds", "mailboxUserIds"}:
+                    assert set(item) <= user_ids
+                check_references(item)
+        elif isinstance(value, list):
+            for item in value:
+                check_references(item)
+
+    check_references(dataset)
 
 
 def test_dataset_contains_required_entities_and_edge_cases() -> None:
@@ -42,7 +63,7 @@ def test_loader_deduplicates_multi_mailbox_emails_and_preserves_owners(tmp_path:
     assert stats["canonical_emails_stored"] == 13
 
     with db_session(db_file) as conn:
-        # Both Sarah and Marcus should own the single canonical email eml_elena_2a
+        # Both Sarah and Manoj should own the single canonical email eml_elena_2a
         owners = conn.execute(
             """
             SELECT user_id FROM email_mailboxes
@@ -50,7 +71,7 @@ def test_loader_deduplicates_multi_mailbox_emails_and_preserves_owners(tmp_path:
             ORDER BY user_id;
             """
         ).fetchall()
-        assert [r["user_id"] for r in owners] == ["usr_marcus", "usr_sarah"]
+        assert [r["user_id"] for r in owners] == ["usr_manoj", "usr_sarah"]
 
         # Background noise emails exist in emails but are NOT linked to any target contact
         unlinked = conn.execute(
